@@ -53,4 +53,38 @@ describe('Misc', function () {
 
     expect(count).to.be.equal(1)
   })
+
+  it('memoize with identity match', () => {
+    let count = 0 // eslint-disable-line
+    const increment = memoize(
+      function () {
+        count++
+
+        return count
+      },
+      () => 'static',
+    )
+
+    increment(1)
+    increment(1)
+
+    expect(count).to.be.equal(1)
+  })
+
+  it('memoize with identity not matching', () => {
+    let count = 0 // eslint-disable-line
+    const increment = memoize(
+      function () {
+        count++
+
+        return count
+      },
+      (val) => val * Math.random(),
+    )
+
+    increment(1)
+    increment(1)
+
+    expect(count).to.be.equal(2)
+  })
 })

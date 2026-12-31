@@ -14,14 +14,17 @@ export function panic(message, cause) {
  * Returns the memoized (cached) function.
  * // borrowed from https://www.30secondsofcode.org/js/s/memoize
  * @param {(val: unknown) => unknown} fn - function to memoize
+ * @param {(val: unknown) => unknown} identity - identity function to get the proper cache key
  * @returns {(val: unknown) => unknown} memoize function
  */
-export function memoize(fn) {
+export function memoize(fn, identity) {
   const cache = new Map()
   const cached = (val) => {
-    return cache.has(val)
-      ? cache.get(val)
-      : cache.set(val, fn.call(this, val)) && cache.get(val)
+    const key = identity ? identity(val) : val
+
+    return cache.has(key)
+      ? cache.get(key)
+      : cache.set(key, fn.call(this, val)) && cache.get(key)
   }
   cached.cache = cache
   return cached

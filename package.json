@@ -1,6 +1,6 @@
 {
   "name": "@riotjs/util",
-  "version": "10.2.0",
+  "version": "10.3.0",
   "description": "Riot.js util functions",
   "main": "index.cjs",
   "module": "index.js",
